@@ -1,0 +1,137 @@
+// =====================================================================
+// Supply Chain Analytics — DAX measure library
+// Model: FactPurchaseOrders, FactInventorySnapshot, DimDate, DimSupplier,
+//        DimItem, DimWarehouse
+// =====================================================================
+
+// ---------- Date table (calculated table, mark as Date Table) ----------
+DimDate =
+VAR _cal = CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2026, 12, 31 ) )
+RETURN
+    ADDCOLUMNS (
+        _cal,
+        "Year", YEAR ( [Date] ),
+        "Quarter", "Q" & QUARTER ( [Date] ),
+        "Month No", MONTH ( [Date] ),
+        "Month", FORMAT ( [Date], "MMM" ),
+        "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 )
+    )
+
+// ---------- Procurement ----------
+PO Count = COUNTROWS ( FactPurchaseOrders )
+Closed POs = CALCULATE ( COUNTROWS ( FactPurchaseOrders ), FactPurchaseOrders[Status] = "Closed" )
+Open POs = CALCULATE ( COUNTROWS ( FactPurchaseOrders ), FactPurchaseOrders[Status] = "Open" )
+
+PO Spend = SUMX ( FactPurchaseOrders, FactPurchaseOrders[OrderedQty] * FactPurchaseOrders[UnitCostINR] )
+PO Spend PY = CALCULATE ( [PO Spend], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+PO Spend YoY % = DIVIDE ( [PO Spend] - [PO Spend PY], [PO Spend PY] )
+
+Spend Share % =
+DIVIDE ( [PO Spend], CALCULATE ( [PO Spend], ALLSELECTED ( DimSupplier ) ) )
+
+// ---------- Supplier performance (closed POs only) ----------
+On-Time POs = CALCULATE ( [Closed POs], FactPurchaseOrders[IsOnTime] = TRUE () )
+
+On-Time Delivery % = DIVIDE ( [On-Time POs], [Closed POs] )
+
+OTD % PY = CALCULATE ( [On-Time Delivery %], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+OTD Gap to Target = [On-Time Delivery %] - 0.90
+
+Fill Rate % =
+DIVIDE (
+    SUM ( FactPurchaseOrders[ReceivedQty] ),
+    CALCULATE ( SUM ( FactPurchaseOrders[OrderedQty] ), FactPurchaseOrders[Status] = "Closed" )
+)
+
+Defect PPM =
+DIVIDE ( SUM ( FactPurchaseOrders[DefectiveQty] ), SUM ( FactPurchaseOrders[ReceivedQty] ) ) * 1000000
+
+Avg Lead Time (days) =
+CALCULATE ( AVERAGE ( FactPurchaseOrders[LeadTimeDays] ), FactPurchaseOrders[Status] = "Closed" )
+
+Avg Delay When Late (days) =
+CALCULATE (
+    AVERAGE ( FactPurchaseOrders[DaysLate] ),
+    FactPurchaseOrders[Status] = "Closed",
+    FactPurchaseOrders[IsOnTime] = FALSE ()
+)
+
+Supplier Score =
+// weighted composite 0–100: OTD 50%, fill 20%, quality 30%
+VAR _otd = [On-Time Delivery %]
+VAR _fill = [Fill Rate %]
+VAR _quality = 1 - MIN ( [Defect PPM] / 20000, 1 )
+RETURN ( _otd * 0.5 + _fill * 0.2 + _quality * 0.3 ) * 100
+
+Supplier OTD Rank =
+RANKX ( ALLSELECTED ( DimSupplier[SupplierName] ), [On-Time Delivery %], , ASC, DENSE )
+
+OTD Colour =
+SWITCH (
+    TRUE (),
+    [On-Time Delivery %] >= 0.9, "#DFF6DD",
+    [On-Time Delivery %] >= 0.8, "#FFF4CE",
+    "#FDE7E9"
+)
+
+// ---------- Inventory (periodic snapshot — latest snapshot in context) ----------
+Last Snapshot Date = CALCULATE ( MAX ( FactInventorySnapshot[SnapshotDate] ) )
+
+On Hand Units =
+VAR _last = [Last Snapshot Date]
+RETURN CALCULATE ( SUM ( FactInventorySnapshot[OnHandUnits] ), DimDate[Date] = _last )
+
+Inventory Value =
+VAR _last = [Last Snapshot Date]
+RETURN
+    CALCULATE (
+        SUMX ( FactInventorySnapshot, FactInventorySnapshot[OnHandUnits] * RELATED ( DimItem[UnitCostINR] ) ),
+        DimDate[Date] = _last
+    )
+
+Monthly Demand Units =
+VAR _last = [Last Snapshot Date]
+RETURN CALCULATE ( SUM ( FactInventorySnapshot[MonthlyDemandUnits] ), DimDate[Date] = _last )
+
+Days of Supply = DIVIDE ( [On Hand Units], [Monthly Demand Units] ) * 30
+
+Positions Below Safety Stock =
+VAR _last = [Last Snapshot Date]
+RETURN
+    CALCULATE (
+        COUNTROWS (
+            FILTER (
+                FactInventorySnapshot,
+                FactInventorySnapshot[OnHandUnits] < RELATED ( DimItem[SafetyStockUnits] )
+            )
+        ),
+        DimDate[Date] = _last
+    )
+
+Positions Below Reorder Point =
+VAR _last = [Last Snapshot Date]
+RETURN
+    CALCULATE (
+        COUNTROWS (
+            FILTER (
+                FactInventorySnapshot,
+                FactInventorySnapshot[OnHandUnits] < RELATED ( DimItem[ReorderPointUnits] )
+            )
+        ),
+        DimDate[Date] = _last
+    )
+
+Stockout Days = SUM ( FactInventorySnapshot[StockoutDays] )      // additive across months
+
+COGS Shipped =
+SUMX ( FactInventorySnapshot, FactInventorySnapshot[UnitsShipped] * RELATED ( DimItem[UnitCostINR] ) )
+
+Avg Inventory Value =
+AVERAGEX ( VALUES ( FactInventorySnapshot[SnapshotDate] ),
+    CALCULATE ( SUMX ( FactInventorySnapshot,
+        FactInventorySnapshot[OnHandUnits] * RELATED ( DimItem[UnitCostINR] ) ) ) )
+
+Inventory Turns (annualised) =
+VAR _months = DISTINCTCOUNT ( FactInventorySnapshot[SnapshotDate] )
+RETURN DIVIDE ( [COGS Shipped], [Avg Inventory Value] ) * DIVIDE ( 12, _months )

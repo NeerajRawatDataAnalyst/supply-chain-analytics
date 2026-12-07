@@ -1,0 +1,61 @@
+ItemKey,SKU,ItemName,Category,UnitCostINR,ABCClass,SafetyStockUnits,ReorderPointUnits,PrimarySupplierKey
+1,ITM-0001,Raw Item 1,Raw Materials,272.26,C,263,742,17
+2,ITM-0002,Raw Item 2,Raw Materials,62.54,C,588,1161,10
+3,ITM-0003,Components Item 3,Components,1421.1,B,351,694,16
+4,ITM-0004,Raw Item 4,Raw Materials,399.49,B,384,1174,18
+5,ITM-0005,Packaging Item 5,Packaging,34.28,C,116,570,3
+6,ITM-0006,Components Item 6,Components,543.19,B,77,574,18
+7,ITM-0007,Raw Item 7,Raw Materials,106.96,C,327,632,13
+8,ITM-0008,Components Item 8,Components,1205.84,B,70,644,12
+9,ITM-0009,Raw Item 9,Raw Materials,246.14,C,116,306,6
+10,ITM-0010,Finished Item 10,Finished Goods,678.27,B,557,1069,13
+11,ITM-0011,Components Item 11,Components,1959.55,A,508,1058,17
+12,ITM-0012,Finished Item 12,Finished Goods,2463.96,A,255,584,16
+13,ITM-0013,Components Item 13,Components,2912.34,A,108,718,2
+14,ITM-0014,Raw Item 14,Raw Materials,247.93,C,529,1181,9
+15,ITM-0015,Finished Item 15,Finished Goods,1364.87,B,191,592,11
+16,ITM-0016,Finished Item 16,Finished Goods,2216.81,A,475,1169,3
+17,ITM-0017,Raw Item 17,Raw Materials,259.66,C,285,696,11
+18,ITM-0018,Raw Item 18,Raw Materials,352.22,B,499,1114,13
+19,ITM-0019,Packaging Item 19,Packaging,15.12,C,378,1078,18
+20,ITM-0020,Components Item 20,Components,690.85,B,295,1011,18
+21,ITM-0021,Packaging Item 21,Packaging,40.36,C,484,1127,1
+22,ITM-0022,Finished Item 22,Finished Goods,2802.59,A,429,955,8
+23,ITM-0023,Components Item 23,Components,394.24,B,416,1052,12
+24,ITM-0024,Packaging Item 24,Packaging,18.49,C,129,463,3
+25,ITM-0025,Packaging Item 25,Packaging,25.3,C,599,1393,16
+26,ITM-0026,Finished Item 26,Finished Goods,2631.23,A,589,805,15
+27,ITM-0027,Components Item 27,Components,2454.6,A,249,572,1
+28,ITM-0028,Finished Item 28,Finished Goods,3023.99,A,405,793,17
+29,ITM-0029,Finished Item 29,Finished Goods,1500.82,A,255,814,13
+30,ITM-0030,Packaging Item 30,Packaging,30.62,C,554,746,13
+31,ITM-0031,Components Item 31,Components,1663.53,A,370,573,9
+32,ITM-0032,Components Item 32,Components,1132.18,B,211,572,8
+33,ITM-0033,Finished Item 33,Finished Goods,2039.61,A,508,1134,7
+34,ITM-0034,Finished Item 34,Finished Goods,2488.73,A,368,1008,13
+35,ITM-0035,Packaging Item 35,Packaging,12.13,C,547,1060,7
+36,ITM-0036,Components Item 36,Components,228.49,C,303,878,3
+37,ITM-0037,Finished Item 37,Finished Goods,594.22,B,586,752,10
+38,ITM-0038,Components Item 38,Components,2532.95,A,497,962,5
+39,ITM-0039,Components Item 39,Components,1620.23,A,89,761,18
+40,ITM-0040,Raw Item 40,Raw Materials,139.46,C,252,582,9
+41,ITM-0041,Raw Item 41,Raw Materials,345.11,B,463,673,9
+42,ITM-0042,Packaging Item 42,Packaging,17.74,C,161,859,9
+43,ITM-0043,Finished Item 43,Finished Goods,1280.88,B,480,891,11
+44,ITM-0044,Components Item 44,Components,3171.2,A,427,639,11
+45,ITM-0045,Finished Item 45,Finished Goods,1229.84,B,71,711,18
+46,ITM-0046,Finished Item 46,Finished Goods,625.56,B,161,463,1
+47,ITM-0047,Components Item 47,Components,2920.59,A,108,210,11
+48,ITM-0048,Packaging Item 48,Packaging,31.06,C,418,1167,3
+49,ITM-0049,Packaging Item 49,Packaging,16.06,C,381,816,14
+50,ITM-0050,Components Item 50,Components,1212.02,B,434,565,10
+51,ITM-0051,Raw Item 51,Raw Materials,157.09,C,340,685,5
+52,ITM-0052,Packaging Item 52,Packaging,23.93,C,103,700,17
+53,ITM-0053,Raw Item 53,Raw Materials,159.7,C,253,693,3
+54,ITM-0054,Finished Item 54,Finished Goods,2422.77,A,447,803,14
+55,ITM-0055,Raw Item 55,Raw Materials,352.69,B,200,464,3
+56,ITM-0056,Components Item 56,Components,1663.57,A,269,886,14
+57,ITM-0057,Finished Item 57,Finished Goods,3034.69,A,307,439,17
+58,ITM-0058,Components Item 58,Components,3018.69,A,254,649,1
+59,ITM-0059,Components Item 59,Components,1932.44,A,324,953,16
+60,ITM-0060,Components Item 60,Components,2999.39,A,453,758,15

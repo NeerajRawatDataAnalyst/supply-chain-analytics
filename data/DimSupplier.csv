@@ -1,0 +1,19 @@
+SupplierKey,SupplierName,Country,StandardLeadTimeDays,ReliabilityTier
+1,Supplier A,China,22,Under Review
+2,Supplier B,Vietnam,16,Approved
+3,Supplier C,China,17,Strategic
+4,Supplier D,Taiwan,16,Approved
+5,Supplier E,Germany,22,Approved
+6,Supplier F,China,19,Approved
+7,Supplier G,China,19,Strategic
+8,Supplier H,India,9,Under Review
+9,Supplier I,Germany,19,Approved
+10,Supplier J,China,22,Approved
+11,Supplier K,China,21,Strategic
+12,Supplier L,Germany,20,Approved
+13,Supplier M,Germany,22,Approved
+14,Supplier N,Vietnam,15,Strategic
+15,Supplier O,China,18,Strategic
+16,Supplier P,Germany,24,Approved
+17,Supplier Q,India,4,Under Review
+18,Supplier R,Vietnam,12,Approved
