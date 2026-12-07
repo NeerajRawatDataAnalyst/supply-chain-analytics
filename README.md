@@ -15,7 +15,7 @@ A procurement and inventory report that scores **18 suppliers** on on-time deliv
 |---|---|
 | **Project Name** | Supply Chain Analytics |
 | **Tools / Technologies** | Power BI Desktop, Power BI Service, DAX, Power Query (M), Data Modelling, CSV / Excel, Git |
-| **Role** | Power BI Developer |
+| **Role** | BI Architect · Semantic Modelling & Power BI Development |
 | **Domain** | Supply Chain — Procurement & Inventory |
 | **Data** | 4,299 purchase orders · 8,400 inventory snapshots · 18 suppliers · 60 items · 4 warehouses · Jan 2024 – Nov 2026 |
 
@@ -147,3 +147,6 @@ supply-chain-analytics/
 3. Create `DimDate` and the measures from `dax/measures.dax`, then refresh.
 
 > **Note:** The dataset is synthetic and was generated for portfolio purposes. It contains no real supplier data.
+
+---
+<sub>Part of the <a href="https://github.com/NeerajRawatDataAnalyst">Neeraj Rawat — Data & AI Architecture portfolio</a> (BI & Semantic Modelling track).</sub>
